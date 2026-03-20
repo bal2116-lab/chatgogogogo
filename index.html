@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[Chatple] 4월 마케팅 예산</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=DM+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f4f6f9; --card:#fff; --border:#e8ecf2;
+  --text:#1a1f2e; --muted:#7c8799; --dim:#b0b9c6;
+  --blue:#2563eb; --blue-lt:#eff6ff; --blue-bd:#bfdbfe;
+  --green:#059669; --green-lt:#f0fdf4; --green-bd:#a7f3d0;
+  --red:#dc2626; --red-lt:#fef2f2; --red-bd:#fecaca;
+  --amber:#d97706; --amber-lt:#fffbeb; --amber-bd:#fde68a;
+  --indigo:#4f46e5; --slate:#64748b; --navy:#0f172a;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.6;padding:32px;}
+
+/* TOPBAR */
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;flex-wrap:wrap;gap:12px;padding-bottom:20px;border-bottom:2px solid var(--navy);}
+.doc-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--blue);background:var(--blue-lt);border:1px solid var(--blue-bd);border-radius:4px;padding:2px 9px;margin-bottom:8px;font-family:'DM Mono',monospace;}
+.doc-title{font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.2;}
+.doc-meta{font-size:11px;color:var(--muted);margin-top:5px;font-family:'DM Mono',monospace;}
+.doc-note{font-size:11px;color:#92400e;background:var(--amber-lt);border:1px solid var(--amber-bd);border-radius:8px;padding:8px 14px;align-self:flex-end;max-width:340px;line-height:1.6;}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative;overflow:hidden;transition:box-shadow .2s;}
+.kpi:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:4px 4px 0 0;}
+.kpi.b::before{background:var(--blue);}
+.kpi.a::before{background:var(--amber);}
+.kpi.r::before{background:var(--red);}
+.kpi.n::before{background:var(--navy);}
+.kpi.g::before{background:var(--green);}
+.kpi-label{font-size:10px;color:var(--muted);letter-spacing:.5px;margin-bottom:8px;font-family:'DM Mono',monospace;}
+.kpi-num{font-size:18px;font-weight:900;font-family:'DM Mono',monospace;letter-spacing:-1px;line-height:1.1;}
+.kpi-num.bl{color:var(--blue);}
+.kpi-num.gn{color:var(--green);}
+.kpi-num.am{color:var(--amber);}
+.kpi-foot{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:3px;}
+.pill{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;font-family:'DM Mono',monospace;margin-top:4px;}
+.pill.up{background:var(--green-lt);color:var(--green);}
+.pill.zr{background:#f1f5f9;color:var(--slate);}
+
+/* SECTION */
+.sec{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--slate);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px;margin-top:32px;}
+.sec::before{content:'';width:4px;height:14px;background:var(--blue);border-radius:2px;}
+.sec::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:16px;}
+.card-head{padding:12px 18px;background:#f8f9fc;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse;}
+.tbl thead tr{background:#f8f9fc;}
+.tbl th{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;padding:10px 13px;border-bottom:2px solid var(--border);text-align:left;white-space:nowrap;}
+.tbl th.r{text-align:right;}
+.tbl th.c{text-align:center;}
+.tbl td{padding:10px 13px;font-size:12px;border-bottom:1px solid #f1f4f9;vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:#fafbfe;}
+.tbl td.num{font-family:'DM Mono',monospace;text-align:right;white-space:nowrap;}
+.tbl td.bold{font-weight:700;}
+.tbl td.bl{color:var(--blue);font-weight:700;font-family:'DM Mono',monospace;text-align:right;}
+.tbl td.note{font-size:11px;color:var(--muted);}
+.tbl td.muted{color:var(--dim);text-align:right;font-family:'DM Mono',monospace;}
+.tbl td.red-num{color:var(--red);font-weight:800;font-family:'DM Mono',monospace;text-align:right;}
+.cat{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:5px;white-space:nowrap;}
+.cat-p{background:var(--blue-lt);color:#1d4ed8;}
+.tbl tr.perf-total td{background:#eff6ff;font-weight:800;border-top:2px solid var(--blue-bd);border-bottom:2px solid var(--blue-bd);}
+
+/* SUMMARY DARK */
+.summary-dark{background:var(--navy);border-radius:14px;padding:24px 28px;margin-bottom:28px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center;}
+.sd-lbl{font-size:10px;color:#64748b;font-family:'DM Mono',monospace;letter-spacing:.5px;margin-bottom:6px;}
+.sd-val{font-size:28px;font-weight:900;font-family:'DM Mono',monospace;color:#fff;letter-spacing:-1.5px;line-height:1.1;}
+.sd-sub{font-size:10px;color:#475569;font-family:'DM Mono',monospace;margin-top:3px;}
+.sd-divider{width:1px;height:56px;background:#1e293b;margin:0 28px;}
+.sd-breakdown{background:#1e293b;border-radius:10px;padding:14px 18px;}
+.sd-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #334155;gap:24px;}
+.sd-row:last-child{border-bottom:none;}
+.sd-row .s-name{font-size:11px;color:#94a3b8;}
+.sd-row .s-budget{font-family:'DM Mono',monospace;font-size:12px;color:#cbd5e1;font-weight:600;}
+.sd-row .s-pay{font-family:'DM Mono',monospace;font-size:12px;color:#fbbf24;font-weight:700;}
+.sd-row.total-row .s-name{color:#fff;font-weight:700;}
+.sd-row.total-row .s-budget{color:#f87171;font-size:14px;font-weight:800;}
+.sd-row.total-row .s-pay{color:#fbbf24;font-size:14px;font-weight:800;}
+
+/* VIS BAR */
+.vis-bar-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:28px;}
+.vb-title{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:18px;text-transform:uppercase;}
+.vb-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.vb-row:last-child{margin-bottom:0;}
+.vb-name{width:110px;font-size:12px;font-weight:600;flex-shrink:0;}
+.vb-track{flex:1;background:#f1f4f9;border-radius:100px;height:8px;overflow:hidden;}
+.vb-fill{height:100%;border-radius:100px;}
+.vb-val{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);width:100px;text-align:right;flex-shrink:0;}
+
+/* COMMENT */
+.comment{background:var(--amber-lt);border:1px solid var(--amber-bd);border-left:4px solid var(--amber);border-radius:10px;padding:18px 20px;font-size:12px;line-height:2;color:#78350f;}
+.comment b{color:#92400e;display:block;margin-bottom:2px;}
+
+/* NEW BADGE */
+.new-badge{display:inline-block;font-size:10px;font-weight:700;background:#dcfce7;color:#15803d;border:1px solid #bbf7d0;border-radius:4px;padding:1px 7px;margin-left:6px;font-family:'DM Mono',monospace;letter-spacing:.5px;vertical-align:middle;}
+
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(3,1fr);} .summary-dark{grid-template-columns:1fr;} .sd-divider{display:none;}}
+@media(max-width:600px){body{padding:16px;} .kpi-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <div class="doc-tag">MARKETING BUDGET · CHATPLE</div>
+    <div class="doc-title">[Chatple] 4월 마케팅 예산 <span class="new-badge">NEW</span></div>
+    <div class="doc-meta">기준일 2026. 3. 20 &nbsp;·&nbsp; 작성: 마케팅팀</div>
+  </div>
+  <div class="doc-note">⚠ 광고 운영현황에 따라 매체별 운영 금액이<br>일부 조정될 수 있습니다.</div>
+</div>
+
+<!-- KPI -->
+<div class="kpi-grid">
+  <div class="kpi b">
+    <div class="kpi-label">금월 예산</div>
+    <div class="kpi-num bl">33,000,000</div>
+    <div class="kpi-foot">원 (VAT 포함)</div>
+  </div>
+  <div class="kpi a">
+    <div class="kpi-label">전월 예산</div>
+    <div class="kpi-num">0</div>
+    <div class="kpi-foot">원 (신규)</div>
+  </div>
+  <div class="kpi g">
+    <div class="kpi-label">전월대비 증감률</div>
+    <div class="kpi-num am">▲ 0%</div>
+    <div class="pill zr">신규 집행</div>
+  </div>
+  <div class="kpi n">
+    <div class="kpi-label">지급요청 합계</div>
+    <div class="kpi-num" style="font-size:16px;">33,000,000</div>
+    <div class="kpi-foot">원 (VAT 포함)</div>
+  </div>
+  <div class="kpi b">
+    <div class="kpi-label">퍼포먼스 예산</div>
+    <div class="kpi-num bl" style="font-size:16px;">33,000,000</div>
+    <div class="kpi-foot">지급 33,000,000원</div>
+  </div>
+</div>
+
+<!-- SUMMARY DARK -->
+<div class="summary-dark">
+  <div>
+    <div class="sd-lbl">TOTAL 예산 합계</div>
+    <div class="sd-val">₩33,000,000</div>
+    <div class="sd-sub">VAT 포함</div>
+  </div>
+  <div class="sd-divider"></div>
+  <div>
+    <div class="sd-lbl">지급요청액 합계</div>
+    <div class="sd-val" style="color:#fbbf24;">₩33,000,000</div>
+    <div class="sd-sub">VAT 포함</div>
+  </div>
+  <div class="sd-divider"></div>
+  <div>
+    <div class="sd-breakdown">
+      <div style="font-size:10px;color:#64748b;letter-spacing:.5px;margin-bottom:8px;font-family:'DM Mono',monospace;">분류별 예산 vs 지급요청</div>
+      <div class="sd-row">
+        <span class="s-name">퍼포먼스</span>
+        <span class="s-budget">33,000,000</span>
+        <span class="s-pay">33,000,000</span>
+      </div>
+      <div class="sd-row total-row" style="border-top:1px solid #334155;padding-top:8px;margin-top:4px;">
+        <span class="s-name">총액</span>
+        <span class="s-budget">33,000,000</span>
+        <span class="s-pay">33,000,000</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 매체별 예산 -->
+<div class="sec">매체별 예산 상세</div>
+<div class="card">
+  <div class="card-head">
+    4월 매체별 예산 · 지급요청액
+    <span style="font-size:10px;color:var(--muted);">*잔액을 고려해서 필요액만큼 차액 지급</span>
+  </div>
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>분류</th>
+        <th>매체명</th>
+        <th class="r">현재잔액</th>
+        <th class="r">목표 일예산</th>
+        <th class="r">목표 월예산</th>
+        <th class="r">VAT</th>
+        <th class="r">총액</th>
+        <th class="r">지급요청액</th>
+        <th>비고</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3" style="text-align:center;vertical-align:middle;border-right:3px solid #bfdbfe;background:#f8fbff;">
+          <span class="cat cat-p">퍼포먼스</span>
+        </td>
+        <td class="bold">페이스북</td>
+        <td class="num">10,511,003</td>
+        <td class="num">400,000</td>
+        <td class="num">12,000,000</td>
+        <td class="num">1,200,000</td>
+        <td class="num bold">13,200,000</td>
+        <td class="bl">13,200,000</td>
+        <td class="note">자사동장내 입금</td>
+      </tr>
+      <tr>
+        <td class="bold">구글</td>
+        <td class="muted">후불결제</td>
+        <td class="num">400,000</td>
+        <td class="num">12,000,000</td>
+        <td class="num">1,200,000</td>
+        <td class="num bold">13,200,000</td>
+        <td class="bl">13,200,000</td>
+        <td class="note">대행사계정: 대행사를 통한 선충전식 / 자체생성계정: 자사카드결제</td>
+      </tr>
+      <tr>
+        <td class="bold">DV360</td>
+        <td class="muted">후불결제</td>
+        <td class="num">200,000</td>
+        <td class="num">6,000,000</td>
+        <td class="num">600,000</td>
+        <td class="num bold">6,600,000</td>
+        <td class="red-num">6,600,000</td>
+        <td class="note">후불결제_5월 지급</td>
+      </tr>
+      <tr class="perf-total">
+        <td colspan="2" style="color:var(--blue);">퍼포먼스 소계</td>
+        <td class="muted">—</td>
+        <td class="bl">1,000,000</td>
+        <td class="bl">30,000,000</td>
+        <td class="bl">3,000,000</td>
+        <td class="bl">33,000,000</td>
+        <td class="bl">33,000,000</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 시각화 바 -->
+<div class="sec">매체별 예산 비중</div>
+<div class="vis-bar-card">
+  <div class="vb-title">매체별 월 예산 (4월 기준)</div>
+  <div class="vb-row">
+    <div class="vb-name">페이스북</div>
+    <div class="vb-track"><div class="vb-fill" style="width:100%;background:linear-gradient(to right,#2563eb,#60a5fa);"></div></div>
+    <div class="vb-val">12,000,000원</div>
+  </div>
+  <div class="vb-row">
+    <div class="vb-name">구글</div>
+    <div class="vb-track"><div class="vb-fill" style="width:100%;background:linear-gradient(to right,#ea4335,#fbbc05);"></div></div>
+    <div class="vb-val">12,000,000원</div>
+  </div>
+  <div class="vb-row">
+    <div class="vb-name">DV360</div>
+    <div class="vb-track"><div class="vb-fill" style="width:50%;background:linear-gradient(to right,#4f46e5,#818cf8);"></div></div>
+    <div class="vb-val">6,000,000원</div>
+  </div>
+</div>
+
+<!-- Comment -->
+<div class="sec">운영 코멘트</div>
+<div class="comment">
+  <b>🚀 신규 서비스 초기 광고 집행</b>
+  챗플이 노벨피아에 이식됨에 따라, 초기 트래픽 확보 및 유저 활성화를 위해 광고 예산을 확대하여 운영하고자 합니다.
+</div>
+
+</body>
+</html>
